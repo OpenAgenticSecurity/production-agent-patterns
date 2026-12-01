@@ -1,0 +1,10 @@
+{
+  "_about": "A 16000-token model cannot hold the protected tool outputs below its own compaction trigger.",
+  "compaction_fraction": 0.25,
+  "compaction_floor": 32000,
+  "protected_recent_output_budget": 12000,
+  "models": [
+    {"name": "large", "window": 1000000, "output_reserve": 32000, "pinned_lane_tokens": 8000},
+    {"name": "tiny", "window": 16000, "output_reserve": 3000, "pinned_lane_tokens": 1000}
+  ]
+}

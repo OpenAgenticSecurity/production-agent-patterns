@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="未知结果不是成功。自托管 Agent 运行时的缺陷、加固与核验。">
+  <title>未知结果不是成功</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./navigation.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="shell bar">
+    <a class="brand" href="#top"><span aria-hidden="true">▰</span> OpenAgenticSecurity <span class="slash">/</span> <strong>Production Agent Patterns</strong></a>
+    <nav id="site-nav" aria-label="站点导航">
+      <a id="quickstart-nav" href="./docs/quickstart.zh.html" data-text="quickstart">快速开始</a>
+      <a href="#pillars" data-text="pillars">十二个主题</a>
+      <a href="#catalog" data-text="catalog">模式检索</a>
+      <a href="#position" data-text="position">证据边界</a>
+    </nav>
+    <div class="bar-actions">
+      <button id="language" type="button" lang="en">English</button>
+      <a class="repo-link" href="https://github.com/OpenAgenticSecurity/production-agent-patterns">GitHub ↗</a>
+    </div>
+  </header>
+  <main id="top" class="shell">
+    <section class="hero" aria-labelledby="title">
+      <h1 id="title" data-text="lead">未知结果不是成功。</h1>
+      <p class="deck" data-text="deck">模型提出。确定性的代码决定，并执行。</p>
+      <p class="muted" data-text="aside">调用模型只是运行时里很小的一块。其余是状态、调度、沙箱、权限和预算。</p>
+    </section>
+
+    <section class="trace" aria-labelledby="trace-title">
+      <div class="section-heading">
+        <h2 id="trace-title" data-text="trace">一次写入</h2>
+        <a id="guide" href="./docs/quickstart.zh.html" data-text="guide">跑一遍并迁移到你的项目 →</a>
+      </div>
+      <p data-text="traceIntro">越界先拒绝。回执丢失就保持未知。另一次读取确认。同一请求不再写第二笔。</p>
+      <ol>
+        <li><span class="signal denied" aria-hidden="true"></span><span data-text="scope">越界</span><code>DENIED</code></li>
+        <li><span class="signal unknown" aria-hidden="true"></span><span data-text="lost">回执丢失</span><code>RESULT_UNKNOWN</code></li>
+        <li><span class="signal done" aria-hidden="true"></span><span data-text="read">另一次读取</span><code>FOUND</code></li>
+        <li><span class="signal done" aria-hidden="true"></span><span data-text="repeat">同一请求</span><code>ALREADY_APPLIED</code></li>
+      </ol>
+      <div class="command"><code>python3 examples/ticket_workflow.py</code><button id="copy" type="button" data-text="copy">复制</button></div>
+      <p id="copy-status" class="muted" role="status"></p>
+      <p class="muted" data-text="illustration">这是 PAT-10-01 和 PAT-06-04 的演示，不是探针。它在写入之后丢掉回执，并且没有事先记下意图。</p>
+    </section>
+
+    <section id="pillars" class="section" aria-labelledby="pillar-title">
+      <div class="section-heading">
+        <h2 id="pillar-title" data-text="breaks">会坏在这里</h2>
+        <a id="pillar-catalog" href="./docs/catalog.zh.html" data-text="full">从缺陷进入 →</a>
+      </div>
+      <p data-text="pillarIntro">演示里往往能跑通。生产里从这里断开。</p>
+      <ol id="pillar-list" class="map">
+        <li><a class="pillar-link" data-file="pillars/01-agent-runtime" href="./pillars/01-agent-runtime.zh.html"><span class="num">01</span><span><strong data-text="p01n">运行时</strong><small data-text="p01f">空响应、被压住的事件流、协议一变就停</small></span></a></li>
+        <li><a class="pillar-link" data-file="pillars/02-context-and-state" href="./pillars/02-context-and-state.zh.html"><span class="num">02</span><span><strong data-text="p02n">上下文</strong><small data-text="p02f">不可信内容和策略写进同一条提示</small></span></a></li>
+        <li><a class="pillar-link" data-file="pillars/03-task-queue-and-workers" href="./pillars/03-task-queue-and-workers.zh.html"><span class="num">03</span><span><strong data-text="p03n">队列</strong><small data-text="p03f">空转打满数据库，同步调用堵住事件循环</small></span></a></li>
+        <li><a class="pillar-link" data-file="pillars/04-scheduling-and-multi-agent" href="./pillars/04-scheduling-and-multi-agent.zh.html"><span class="num">04</span><span><strong data-text="p04n">编排</strong><small data-text="p04f">群聊把同一个错放大，审批变成橡皮图章</small></span></a></li>
+        <li><a class="pillar-link" data-file="pillars/05-durable-execution" href="./pillars/05-durable-execution.zh.html"><span class="num">05</span><span><strong data-text="p05n">持久执行</strong><small data-text="p05f">计划停在内存里，断开或重启就没了</small></span></a></li>
+        <li><a class="pillar-link" data-file="pillars/06-retry-timeout-idempotency" href="./pillars/06-retry-timeout-idempotency.zh.html"><span class="num">06</span><span><strong data-text="p06n">重试</strong><small data-text="p06f">结果未知时再写一次，就写重了</small></span></a></li>
+        <li><a class="pillar-link" data-file="pillars/07-distributed-state-and-consistency" href="./pillars/07-distributed-state-and-consistency.zh.html"><span class="num">07</span><span><strong data-text="p07n">一致</strong><small data-text="p07f">锁越过远程调用，旧工人盖掉新主人</small></span></a></li>
+        <li><a class="pillar-link" data-file="pillars/08-sandbox-and-execution-env" href="./pillars/08-sandbox-and-execution-env.zh.html"><span class="num">08</span><span><strong data-text="p08n">沙箱</strong><small data-text="p08f">每个引擎一套胶水，隔离仍读得到密钥</small></span></a></li>
+        <li><a class="pillar-link" data-file="pillars/09-tool-infrastructure-and-mcp" href="./pillars/09-tool-infrastructure-and-mcp.zh.html"><span class="num">09</span><span><strong data-text="p09n">工具</strong><small data-text="p09f">接口太多，一条报错把代理困在原地</small></span></a></li>
+        <li><a class="pillar-link" data-file="pillars/10-permissions-security-and-secrets" href="./pillars/10-permissions-security-and-secrets.zh.html"><span class="num">10</span><span><strong data-text="p10n">权限</strong><small data-text="p10f">模型带着权限，被内容带着走</small></span></a></li>
+        <li><a class="pillar-link" data-file="pillars/11-observability-and-debugging" href="./pillars/11-observability-and-debugging.zh.html"><span class="num">11</span><span><strong data-text="p11n">观测</strong><small data-text="p11f">扇出把费用放大，坏掉的数显示成零</small></span></a></li>
+        <li><a class="pillar-link" data-file="pillars/12-evaluation-and-replay" href="./pillars/12-evaluation-and-replay.zh.html"><span class="num">12</span><span><strong data-text="p12n">评估</strong><small data-text="p12f">一个指标被玩坏，学来的规则扩大权限</small></span></a></li>
+      </ol>
+      <p id="level-counts" class="muted"></p>
+    </section>
+
+    <section id="catalog" class="section" aria-labelledby="catalog-title">
+      <div class="section-heading"><h2 id="catalog-title" data-text="catalog">模式检索</h2><a id="full-catalog" href="./docs/catalog.zh.html" data-text="full">从缺陷进入 →</a></div>
+      <p data-text="catalogIntro">输入故障、编号或关键词。缺陷和模式都会出现。</p>
+      <div class="filters">
+        <label><span data-text="search">搜索</span><input type="search" id="query" placeholder="RESULT_UNKNOWN / PAT-06 / DEF-06"></label>
+        <label><span data-text="level">采用级别</span><select id="level"><option value="" data-text="all">全部级别</option><option>L1</option><option>L2</option><option>L3</option></select></label>
+      </div>
+      <p id="results-status" aria-live="polite" class="muted"></p>
+      <ul id="results" class="results"></ul>
+      <button id="more" type="button" data-text="more" hidden>查看更多</button>
+    </section>
+
+    <section id="position" class="section quiet" aria-labelledby="position-title">
+      <h2 id="position-title" data-text="position">证据边界</h2>
+      <p class="note" data-text="evidence">条目均为候选，暂无独立复现。73 项检查中有 3 项提供可执行探针。没有出处的数字来自一个系统。</p>
+      <p><a id="split-page" href="./docs/companions.zh.html" data-text="splitPage">和 agentic-sdlc 的分工 →</a></p>
+    </section>
+  </main>
+  <footer class="shell"><a href="./LICENSE">Apache-2.0</a><span>OpenAgenticSecurity</span></footer>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "_about": "The window of the second model is not recorded, so its threshold cannot be derived.",
+  "compaction_fraction": 0.25,
+  "compaction_floor": 32000,
+  "protected_recent_output_budget": 12000,
+  "models": [
+    {"name": "large", "window": 1000000, "output_reserve": 32000, "pinned_lane_tokens": 8000},
+    {"name": "unlisted", "output_reserve": 4000, "pinned_lane_tokens": 2000}
+  ]
+}

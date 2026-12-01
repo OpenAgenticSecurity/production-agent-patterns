@@ -1,0 +1,2997 @@
+{
+  "schema": "production-agent-patterns/catalog@1",
+  "counts": {
+    "defects": 45,
+    "patterns": 72,
+    "checks": 73,
+    "bindings": 7,
+    "probes": 3
+  },
+  "pillars": [
+    {
+      "id": "01",
+      "title": "Agent Runtime (Loop, Tool Calling, Streaming & Session)",
+      "title_zh": "Agent Runtime（执行循环、工具调用、流式传输与会话）",
+      "path": "pillars/01-agent-runtime.md",
+      "path_zh": "pillars/01-agent-runtime.zh.md"
+    },
+    {
+      "id": "02",
+      "title": "Context & State Management",
+      "title_zh": "上下文与状态管理",
+      "path": "pillars/02-context-and-state.md",
+      "path_zh": "pillars/02-context-and-state.zh.md"
+    },
+    {
+      "id": "03",
+      "title": "Task Queue & Workers (Concurrency, Pools & Graceful Shutdown)",
+      "title_zh": "任务队列与 Worker（并发、连接池与优雅退出）",
+      "path": "pillars/03-task-queue-and-workers.md",
+      "path_zh": "pillars/03-task-queue-and-workers.zh.md"
+    },
+    {
+      "id": "04",
+      "title": "Multi-Agent Orchestration, Delegation & HITL",
+      "title_zh": "多 Agent 编排、委派与 HITL",
+      "path": "pillars/04-scheduling-and-multi-agent.md",
+      "path_zh": "pillars/04-scheduling-and-multi-agent.zh.md"
+    },
+    {
+      "id": "05",
+      "title": "Durable Execution (Checkpoints, Resume & Replay)",
+      "title_zh": "Durable Execution（检查点、恢复与回放）",
+      "path": "pillars/05-durable-execution.md",
+      "path_zh": "pillars/05-durable-execution.zh.md"
+    },
+    {
+      "id": "06",
+      "title": "Retry, Timeout, Idempotency & Blast-Radius Control",
+      "title_zh": "Retry、Timeout、幂等与爆炸半径控制",
+      "path": "pillars/06-retry-timeout-idempotency.md",
+      "path_zh": "pillars/06-retry-timeout-idempotency.zh.md"
+    },
+    {
+      "id": "07",
+      "title": "Distributed State & Consistency (Leases, Fencing & Outbox)",
+      "title_zh": "分布式状态与一致性（Lease、Fencing 与 Outbox）",
+      "path": "pillars/07-distributed-state-and-consistency.md",
+      "path_zh": "pillars/07-distributed-state-and-consistency.zh.md"
+    },
+    {
+      "id": "08",
+      "title": "Sandbox & Execution Environment",
+      "title_zh": "Sandbox 与执行环境",
+      "path": "pillars/08-sandbox-and-execution-env.md",
+      "path_zh": "pillars/08-sandbox-and-execution-env.zh.md"
+    },
+    {
+      "id": "09",
+      "title": "Tool Infrastructure & MCP (Agent-Friendly ABI Design)",
+      "title_zh": "工具基础设施与 MCP（对 Agent 友好的 ABI）",
+      "path": "pillars/09-tool-infrastructure-and-mcp.md",
+      "path_zh": "pillars/09-tool-infrastructure-and-mcp.zh.md"
+    },
+    {
+      "id": "10",
+      "title": "Permissions, Security & Secrets (Confused-Deputy Defense)",
+      "title_zh": "权限、安全与 Secrets（Confused Deputy 防御）",
+      "path": "pillars/10-permissions-security-and-secrets.md",
+      "path_zh": "pillars/10-permissions-security-and-secrets.zh.md"
+    },
+    {
+      "id": "11",
+      "title": "Observability, Debugging & Cost Governance",
+      "title_zh": "可观测性、调试与费用治理",
+      "path": "pillars/11-observability-and-debugging.md",
+      "path_zh": "pillars/11-observability-and-debugging.zh.md"
+    },
+    {
+      "id": "12",
+      "title": "Evaluation, Replay & Safe Self-Learning",
+      "title_zh": "Evaluation、Replay 与安全自学习",
+      "path": "pillars/12-evaluation-and-replay.md",
+      "path_zh": "pillars/12-evaluation-and-replay.zh.md"
+    }
+  ],
+  "defects": [
+    {
+      "id": "DEF-01-01",
+      "pillar": "01",
+      "title": "Silent `EMPTY_RESPONSE` stalls",
+      "title_zh": "静默 `EMPTY_RESPONSE` 卡死",
+      "evidence": "single-system",
+      "fixed_by": [
+        "PAT-01-03"
+      ]
+    },
+    {
+      "id": "DEF-01-02",
+      "pillar": "01",
+      "title": "SSE stalled by GZip middleware",
+      "title_zh": "GZip 中间件堵死 SSE",
+      "evidence": "single-system",
+      "fixed_by": [
+        "PAT-01-04"
+      ]
+    },
+    {
+      "id": "DEF-01-03",
+      "pillar": "01",
+      "title": "Protocol drift on model upgrades",
+      "title_zh": "模型升级带来的协议漂移",
+      "evidence": "single-system",
+      "fixed_by": [
+        "PAT-01-02"
+      ]
+    },
+    {
+      "id": "DEF-01-04",
+      "pillar": "01",
+      "title": "Leaked async clients",
+      "title_zh": "异步客户端泄漏",
+      "evidence": "single-system",
+      "fixed_by": [
+        "PAT-01-05"
+      ]
+    },
+    {
+      "id": "DEF-02-01",
+      "pillar": "02",
+      "title": "Fixed compaction threshold backfire",
+      "title_zh": "写死的压缩阈值适得其反",
+      "evidence": "single-system",
+      "fixed_by": [
+        "PAT-02-03",
+        "PAT-02-04"
+      ]
+    },
+    {
+      "id": "DEF-02-02",
+      "pillar": "02",
+      "title": "Trust-boundary collapse in flat prompts",
+      "title_zh": "扁平 Prompt 里信任边界坍塌",
+      "evidence": "single-system",
+      "fixed_by": [
+        "PAT-02-01",
+        "PAT-02-02"
+      ]
+    },
+    {
+      "id": "DEF-02-03",
+      "pillar": "02",
+      "title": "Runaway session logs & exact-math failure",
+      "title_zh": "会话日志失控与精确计算失败",
+      "evidence": "single-system",
+      "fixed_by": [
+        "PAT-02-05",
+        "PAT-02-06"
+      ]
+    },
+    {
+      "id": "DEF-03-01",
+      "pillar": "03",
+      "title": "Idle system overload",
+      "title_zh": "空闲系统过载",
+      "evidence": "single-system",
+      "fixed_by": [
+        "PAT-03-04",
+        "PAT-11-04"
+      ]
+    },
+    {
+      "id": "DEF-03-02",
+      "pillar": "03",
+      "title": "Connection-pool math overflow",
+      "title_zh": "连接池算术溢出",
+      "evidence": "single-system",
+      "fixed_by": [
+        "PAT-03-02"
+      ]
+    },
+    {
+      "id": "DEF-03-03",
+      "pillar": "03",
+      "title": "Event-loop starvation & premature SIGKILL",
+      "title_zh": "事件循环饿死与过早 SIGKILL",
+      "evidence": "single-system",
+      "fixed_by": [
+        "PAT-03-03",
+        "PAT-03-06"
+      ]
+    },
+    {
+      "id": "DEF-03-04",
+      "pillar": "03",
+      "title": "Startup install delays",
+      "title_zh": "启动期安装拖慢冷启动",
+      "evidence": "single-system",
+      "fixed_by": [
+        "PAT-08-05"
+      ]
+    },
+    {
+      "id": "DEF-04-01",
+      "pillar": "04",
+      "title": "Forked subagent token burn",
+      "title_zh": "分叉子 Agent 烧 token",
+      "evidence": "single-system",
+      "fixed_by": [
+        "PAT-04-01",
+        "PAT-04-02"
+      ]
+    },
+    {
+      "id": "DEF-04-02",
+      "pillar": "04",
+      "title": "Silent blackboard overwrites",
+      "title_zh": "黑板被静默覆盖",
+      "evidence": "single-system",
+      "fixed_by": [
+        "PAT-04-03"
+      ]
+    },
+    {
+      "id": "DEF-04-03",
+      "pillar": "04",
+      "title": "Approval fatigue",
+      "title_zh": "审批疲劳",
+      "evidence": "single-system",
+      "fixed_by": [
+        "PAT-04-04"
+      ]
+    },
+    {
+      "id": "DEF-05-01",
+      "pillar": "05",
+      "title": "Browser disconnect kills background work",
+      "title_zh": "浏览器断开杀死后台工作",
+      "evidence": "single-system",
+      "fixed_by": [
+        "PAT-05-06"
+      ]
+    },
+    {
+      "id": "DEF-05-02",
+      "pillar": "05",
+      "title": "Lost mid-flight plans",
+      "title_zh": "飞行中的计划丢失",
+      "evidence": "single-system",
+      "fixed_by": [
+        "PAT-05-01",
+        "PAT-05-02",
+        "PAT-05-05",
+        "PAT-05-07"
+      ]
+    },
+    {
+      "id": "DEF-05-03",
+      "pillar": "05",
+      "title": "Orphaned child tasks",
+      "title_zh": "子任务变成孤儿",
+      "evidence": "single-system",
+      "fixed_by": [
+        "PAT-05-08"
+      ]
+    },
+    {
+      "id": "DEF-06-01",
+      "pillar": "06",
+      "title": "Naive loop breakers kill valid runs",
+      "title_zh": "幼稚的循环熔断误杀合法运行",
+      "evidence": "single-system",
+      "fixed_by": [
+        "PAT-06-05"
+      ]
+    },
+    {
+      "id": "DEF-06-02",
+      "pillar": "06",
+      "title": "Inverted timeout chains",
+      "title_zh": "超时链倒置",
+      "evidence": "single-system",
+      "fixed_by": [
+        "PAT-06-01"
+      ]
+    },
+    {
+      "id": "DEF-06-03",
+      "pillar": "06",
+      "title": "Swallowed soft timeouts",
+      "title_zh": "软超时被吞掉",
+      "evidence": "single-system",
+      "fixed_by": [
+        "PAT-06-07"
+      ]
+    },
+    {
+      "id": "DEF-06-04",
+      "pillar": "06",
+      "title": "Blind retry on `RESULT_UNKNOWN`",
+      "title_zh": "对 `RESULT_UNKNOWN` 盲目重试",
+      "evidence": "single-system",
+      "fixed_by": [
+        "PAT-05-05",
+        "PAT-06-03",
+        "PAT-06-04"
+      ]
+    },
+    {
+      "id": "DEF-07-01",
+      "pillar": "07",
+      "title": "Event-loop deadlock under parallel tool calls",
+      "title_zh": "并行工具调用下的事件循环死锁",
+      "evidence": "single-system",
+      "fixed_by": [
+        "PAT-07-07"
+      ]
+    },
+    {
+      "id": "DEF-07-02",
+      "pillar": "07",
+      "title": "Zombie worker split-brain",
+      "title_zh": "僵尸 Worker 脑裂",
+      "evidence": "single-system",
+      "fixed_by": [
+        "PAT-07-01",
+        "PAT-07-02"
+      ]
+    },
+    {
+      "id": "DEF-07-03",
+      "pillar": "07",
+      "title": "Silent lost events from premature cursor advance",
+      "title_zh": "游标过早前移导致事件静默丢失",
+      "evidence": "single-system",
+      "fixed_by": [
+        "PAT-07-06"
+      ]
+    },
+    {
+      "id": "DEF-07-04",
+      "pillar": "07",
+      "title": "Runtime schema mutation",
+      "title_zh": "运行时变更 schema",
+      "evidence": "single-system",
+      "fixed_by": [
+        "PAT-07-05"
+      ]
+    },
+    {
+      "id": "DEF-08-01",
+      "pillar": "08",
+      "title": "Glue-code explosion from per-engine MCP wrappers",
+      "title_zh": "按引擎包一层 MCP 导致胶水爆炸",
+      "evidence": "single-system",
+      "fixed_by": [
+        "PAT-08-01"
+      ]
+    },
+    {
+      "id": "DEF-08-02",
+      "pillar": "08",
+      "title": "Per-command SSH stalls",
+      "title_zh": "逐命令新建 SSH 卡死",
+      "evidence": "single-system",
+      "fixed_by": [
+        "PAT-08-04"
+      ]
+    },
+    {
+      "id": "DEF-08-03",
+      "pillar": "08",
+      "title": "Broken non-root illusion",
+      "title_zh": "non-root 只是幻觉",
+      "evidence": "single-system",
+      "fixed_by": [
+        "PAT-08-02"
+      ]
+    },
+    {
+      "id": "DEF-08-04",
+      "pillar": "08",
+      "title": "Sandbox as lateral-movement pivot",
+      "title_zh": "沙箱变成横向移动跳板",
+      "evidence": "single-system",
+      "fixed_by": [
+        "PAT-08-02"
+      ]
+    },
+    {
+      "id": "DEF-09-01",
+      "pillar": "09",
+      "title": "Raw REST dump blowup",
+      "title_zh": "裸 REST 倾倒撑爆预算",
+      "evidence": "single-system",
+      "fixed_by": [
+        "PAT-09-01",
+        "PAT-09-06"
+      ]
+    },
+    {
+      "id": "DEF-09-02",
+      "pillar": "09",
+      "title": "Multi-MB dirty responses",
+      "title_zh": "数 MB 的脏响应",
+      "evidence": "single-system",
+      "fixed_by": [
+        "PAT-09-02"
+      ]
+    },
+    {
+      "id": "DEF-09-03",
+      "pillar": "09",
+      "title": "Machine stack traces cause retry loops",
+      "title_zh": "机器堆栈把 Agent 困在重试里",
+      "evidence": "single-system",
+      "fixed_by": [
+        "PAT-09-03"
+      ]
+    },
+    {
+      "id": "DEF-09-04",
+      "pillar": "09",
+      "title": "Substring read-only classification bypass",
+      "title_zh": "按名字子串判定只读会被绕过",
+      "evidence": "single-system",
+      "fixed_by": [
+        "PAT-09-04"
+      ]
+    },
+    {
+      "id": "DEF-10-01",
+      "pillar": "10",
+      "title": "Read-only tool exfiltration",
+      "title_zh": "只读工具外泄",
+      "evidence": "single-system",
+      "fixed_by": [
+        "PAT-10-02"
+      ]
+    },
+    {
+      "id": "DEF-10-02",
+      "pillar": "10",
+      "title": "Exfiltration with no outbound tool",
+      "title_zh": "完全不用出站工具的外泄",
+      "evidence": "public",
+      "fixed_by": [
+        "PAT-10-02"
+      ]
+    },
+    {
+      "id": "DEF-10-03",
+      "pillar": "10",
+      "title": "Model-supplied tenant/target IDOR",
+      "title_zh": "模型提供的租户 / 目标 IDOR",
+      "evidence": "single-system",
+      "fixed_by": [
+        "PAT-10-01"
+      ]
+    },
+    {
+      "id": "DEF-10-04",
+      "pillar": "10",
+      "title": "Dead security guards (data-liveness bug)",
+      "title_zh": "安全守卫是死的（数据活性缺陷）",
+      "evidence": "single-system",
+      "fixed_by": [
+        "PAT-10-05"
+      ]
+    },
+    {
+      "id": "DEF-10-05",
+      "pillar": "10",
+      "title": "Prompt framing bypasses & ReDoS",
+      "title_zh": "Prompt 框定被绕过与 ReDoS",
+      "evidence": "single-system",
+      "fixed_by": [
+        "PAT-10-04"
+      ]
+    },
+    {
+      "id": "DEF-11-01",
+      "pillar": "11",
+      "title": "Silent telemetry & cost blindness",
+      "title_zh": "遥测静默与费用失明",
+      "evidence": "single-system",
+      "fixed_by": [
+        "PAT-11-01",
+        "PAT-11-02"
+      ]
+    },
+    {
+      "id": "DEF-11-02",
+      "pillar": "11",
+      "title": "Alert-storm budget blowup",
+      "title_zh": "告警风暴打穿预算",
+      "evidence": "single-system",
+      "fixed_by": [
+        "PAT-11-02"
+      ]
+    },
+    {
+      "id": "DEF-11-03",
+      "pillar": "11",
+      "title": "Plausible fake dashboards",
+      "title_zh": "看起来像真的假仪表盘",
+      "evidence": "single-system",
+      "fixed_by": [
+        "PAT-11-03"
+      ]
+    },
+    {
+      "id": "DEF-11-04",
+      "pillar": "11",
+      "title": "Silent degradation on provider fallback",
+      "title_zh": "供应商回退时的静默降级",
+      "evidence": "single-system",
+      "fixed_by": [
+        "PAT-11-03"
+      ]
+    },
+    {
+      "id": "DEF-12-01",
+      "pillar": "12",
+      "title": "Stronger model causes production regression",
+      "title_zh": "更强的模型造成生产回退",
+      "evidence": "single-system",
+      "fixed_by": [
+        "PAT-12-04"
+      ]
+    },
+    {
+      "id": "DEF-12-02",
+      "pillar": "12",
+      "title": "Metric gaming",
+      "title_zh": "指标被博弈",
+      "evidence": "single-system",
+      "fixed_by": [
+        "PAT-12-02"
+      ]
+    },
+    {
+      "id": "DEF-12-03",
+      "pillar": "12",
+      "title": "Feedback poisoning",
+      "title_zh": "反馈投毒",
+      "evidence": "single-system",
+      "fixed_by": [
+        "PAT-12-05"
+      ]
+    }
+  ],
+  "patterns": [
+    {
+      "id": "PAT-01-01",
+      "pillar": "01",
+      "title": "Separate reasoning from execution",
+      "title_zh": "推理与执行分离",
+      "fixes": [],
+      "checks": [
+        "CHK-01-03"
+      ],
+      "level": "L1",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [],
+        "asi": []
+      },
+      "bindings": []
+    },
+    {
+      "id": "PAT-01-02",
+      "pillar": "01",
+      "title": "Normalize provider differences in one thin adapter",
+      "title_zh": "在一层薄适配器里收口供应商差异",
+      "fixes": [
+        "DEF-01-03"
+      ],
+      "checks": [
+        "CHK-01-02"
+      ],
+      "level": "L1",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [],
+        "asi": []
+      },
+      "bindings": []
+    },
+    {
+      "id": "PAT-01-03",
+      "pillar": "01",
+      "title": "Handle `EMPTY_RESPONSE` explicitly",
+      "title_zh": "显式处理 `EMPTY_RESPONSE`",
+      "fixes": [
+        "DEF-01-01"
+      ],
+      "checks": [
+        "CHK-01-02"
+      ],
+      "level": "L1",
+      "evidence": "single-system",
+      "durability": "model-dependent",
+      "external": {
+        "aisvs": [],
+        "asi": []
+      },
+      "bindings": []
+    },
+    {
+      "id": "PAT-01-04",
+      "pillar": "01",
+      "title": "Response-type-aware streaming",
+      "title_zh": "按响应类型流式输出",
+      "fixes": [
+        "DEF-01-02"
+      ],
+      "checks": [
+        "CHK-01-01"
+      ],
+      "level": "L1",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [],
+        "asi": []
+      },
+      "bindings": []
+    },
+    {
+      "id": "PAT-01-05",
+      "pillar": "01",
+      "title": "Explicit client lifespans",
+      "title_zh": "客户端生命周期有明确所有者",
+      "fixes": [
+        "DEF-01-04"
+      ],
+      "checks": [
+        "CHK-01-04"
+      ],
+      "level": "L1",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [],
+        "asi": []
+      },
+      "bindings": [
+        "python"
+      ]
+    },
+    {
+      "id": "PAT-02-01",
+      "pillar": "02",
+      "title": "Six-Lane Context Model (Never Collapse Into One Flat Sequence)",
+      "title_zh": "六车道上下文模型（禁止坍缩成一条扁平序列）",
+      "fixes": [
+        "DEF-02-02"
+      ],
+      "checks": [
+        "CHK-02-02",
+        "CHK-02-04"
+      ],
+      "level": "L1",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [
+          "2.1.6",
+          "9.3.6"
+        ],
+        "asi": [
+          "ASI01"
+        ]
+      },
+      "bindings": []
+    },
+    {
+      "id": "PAT-02-02",
+      "pillar": "02",
+      "title": "Authority travels with content",
+      "title_zh": "权威性跟着内容走",
+      "fixes": [
+        "DEF-02-02"
+      ],
+      "checks": [
+        "CHK-02-02"
+      ],
+      "level": "L1",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [],
+        "asi": [
+          "ASI01"
+        ]
+      },
+      "bindings": []
+    },
+    {
+      "id": "PAT-02-03",
+      "pillar": "02",
+      "title": "Derive the compaction threshold from the window, never from a constant",
+      "title_zh": "压缩阈值由窗口推导，禁止写成常量",
+      "fixes": [
+        "DEF-02-01"
+      ],
+      "checks": [
+        "CHK-02-01"
+      ],
+      "level": "L1",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [],
+        "asi": []
+      },
+      "bindings": []
+    },
+    {
+      "id": "PAT-02-04",
+      "pillar": "02",
+      "title": "3-tier tool-output degradation",
+      "title_zh": "工具输出 3 级降级",
+      "fixes": [
+        "DEF-02-01"
+      ],
+      "checks": [
+        "CHK-02-06"
+      ],
+      "level": "L1",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [],
+        "asi": []
+      },
+      "bindings": []
+    },
+    {
+      "id": "PAT-02-05",
+      "pillar": "02",
+      "title": "Byte-accurate spillover",
+      "title_zh": "按字节精确溢出",
+      "fixes": [
+        "DEF-02-03"
+      ],
+      "checks": [
+        "CHK-02-03"
+      ],
+      "level": "L1",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [],
+        "asi": []
+      },
+      "bindings": []
+    },
+    {
+      "id": "PAT-02-06",
+      "pillar": "02",
+      "title": "Offload exact computation",
+      "title_zh": "精确计算外移",
+      "fixes": [
+        "DEF-02-03"
+      ],
+      "checks": [
+        "CHK-02-07"
+      ],
+      "level": "L1",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [],
+        "asi": []
+      },
+      "bindings": []
+    },
+    {
+      "id": "PAT-02-07",
+      "pillar": "02",
+      "title": "Durable memory & data lifecycle governance",
+      "title_zh": "持久记忆与数据生命周期治理",
+      "fixes": [],
+      "checks": [
+        "CHK-02-05"
+      ],
+      "level": "L2",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [
+          "8.1.1",
+          "8.1.3",
+          "8.3.3"
+        ],
+        "asi": [
+          "ASI06"
+        ]
+      },
+      "bindings": []
+    },
+    {
+      "id": "PAT-03-01",
+      "pillar": "03",
+      "title": "Dedicated workload queues",
+      "title_zh": "按负载拆专用队列",
+      "fixes": [],
+      "checks": [
+        "CHK-03-05"
+      ],
+      "level": "L2",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [],
+        "asi": []
+      },
+      "bindings": [
+        "celery"
+      ]
+    },
+    {
+      "id": "PAT-03-02",
+      "pillar": "03",
+      "title": "Multiplicative capacity ledger (enforce via contract test)",
+      "title_zh": "乘数型容量总账（用契约测试钉死）",
+      "fixes": [
+        "DEF-03-02"
+      ],
+      "checks": [
+        "CHK-03-01"
+      ],
+      "level": "L2",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [],
+        "asi": []
+      },
+      "bindings": [
+        "postgresql",
+        "sqlalchemy"
+      ]
+    },
+    {
+      "id": "PAT-03-03",
+      "pillar": "03",
+      "title": "Graceful shutdown & probe separation",
+      "title_zh": "优雅退出与探针分离",
+      "fixes": [
+        "DEF-03-03"
+      ],
+      "checks": [
+        "CHK-03-06"
+      ],
+      "level": "L2",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [],
+        "asi": []
+      },
+      "bindings": [
+        "kubernetes"
+      ]
+    },
+    {
+      "id": "PAT-03-04",
+      "pillar": "03",
+      "title": "Keep idle systems silent",
+      "title_zh": "让空闲系统保持安静",
+      "fixes": [
+        "DEF-03-01"
+      ],
+      "checks": [
+        "CHK-03-02",
+        "CHK-03-04"
+      ],
+      "level": "L2",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [],
+        "asi": []
+      },
+      "bindings": [
+        "celery"
+      ]
+    },
+    {
+      "id": "PAT-03-05",
+      "pillar": "03",
+      "title": "Fail-closed worker boot",
+      "title_zh": "Worker 启动失败即关闭",
+      "fixes": [],
+      "checks": [
+        "CHK-03-07"
+      ],
+      "level": "L2",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [],
+        "asi": []
+      },
+      "bindings": [
+        "celery"
+      ]
+    },
+    {
+      "id": "PAT-03-06",
+      "pillar": "03",
+      "title": "No blocking I/O on the event loop",
+      "title_zh": "事件循环上不做阻塞 I/O",
+      "fixes": [
+        "DEF-03-03"
+      ],
+      "checks": [
+        "CHK-03-03"
+      ],
+      "level": "L1",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [],
+        "asi": []
+      },
+      "bindings": [
+        "python"
+      ]
+    },
+    {
+      "id": "PAT-04-01",
+      "pillar": "04",
+      "title": "Isolation over group chat",
+      "title_zh": "隔离优于群聊",
+      "fixes": [
+        "DEF-04-01"
+      ],
+      "checks": [
+        "CHK-04-01"
+      ],
+      "level": "L1",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [],
+        "asi": []
+      },
+      "bindings": []
+    },
+    {
+      "id": "PAT-04-02",
+      "pillar": "04",
+      "title": "Strict delegation topology",
+      "title_zh": "严格的委派拓扑",
+      "fixes": [
+        "DEF-04-01"
+      ],
+      "checks": [
+        "CHK-04-01"
+      ],
+      "level": "L1",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [
+          "9.5.5"
+        ],
+        "asi": [
+          "ASI07",
+          "ASI08"
+        ]
+      },
+      "bindings": []
+    },
+    {
+      "id": "PAT-04-03",
+      "pillar": "04",
+      "title": "Preserve disagreement for falsification",
+      "title_zh": "把分歧留下来以便证伪",
+      "fixes": [
+        "DEF-04-02"
+      ],
+      "checks": [
+        "CHK-04-02",
+        "CHK-04-03"
+      ],
+      "level": "L2",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [],
+        "asi": []
+      },
+      "bindings": []
+    },
+    {
+      "id": "PAT-04-04",
+      "pillar": "04",
+      "title": "Anti-approval-fatigue HITL",
+      "title_zh": "对抗审批疲劳的 HITL",
+      "fixes": [
+        "DEF-04-03"
+      ],
+      "checks": [
+        "CHK-04-04"
+      ],
+      "level": "L2",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [
+          "9.2.1",
+          "9.2.2"
+        ],
+        "asi": [
+          "ASI09"
+        ]
+      },
+      "bindings": []
+    },
+    {
+      "id": "PAT-05-01",
+      "pillar": "05",
+      "title": "Explicit Persisted Execution Hierarchy",
+      "title_zh": "显式持久化的执行层级",
+      "fixes": [
+        "DEF-05-02"
+      ],
+      "checks": [
+        "CHK-05-05"
+      ],
+      "level": "L2",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [],
+        "asi": []
+      },
+      "bindings": []
+    },
+    {
+      "id": "PAT-05-02",
+      "pillar": "05",
+      "title": "First-Class Durable State Machines (One per Level)",
+      "title_zh": "一等公民的耐久状态机（每层一台）",
+      "fixes": [
+        "DEF-05-02"
+      ],
+      "checks": [
+        "CHK-05-02"
+      ],
+      "level": "L2",
+      "evidence": "derived",
+      "durability": "durable",
+      "external": {
+        "aisvs": [],
+        "asi": []
+      },
+      "bindings": []
+    },
+    {
+      "id": "PAT-05-03",
+      "pillar": "05",
+      "title": "Terminal states are outcomes; resting states are obligations",
+      "title_zh": "终态是结果，驻留态是义务",
+      "fixes": [],
+      "checks": [
+        "CHK-05-02"
+      ],
+      "level": "L2",
+      "evidence": "derived",
+      "durability": "durable",
+      "external": {
+        "aisvs": [],
+        "asi": []
+      },
+      "bindings": []
+    },
+    {
+      "id": "PAT-05-04",
+      "pillar": "05",
+      "title": "One invocation per observable effect",
+      "title_zh": "一个可观察的副作用对应一条调用记录",
+      "fixes": [],
+      "checks": [
+        "CHK-05-06"
+      ],
+      "level": "L2",
+      "evidence": "derived",
+      "durability": "durable",
+      "external": {
+        "aisvs": [],
+        "asi": []
+      },
+      "bindings": []
+    },
+    {
+      "id": "PAT-05-05",
+      "pillar": "05",
+      "title": "Journal before effect, resume from the journal",
+      "title_zh": "先记日志再产生副作用，续跑以日志为准",
+      "fixes": [
+        "DEF-05-02",
+        "DEF-06-04"
+      ],
+      "checks": [
+        "CHK-05-04"
+      ],
+      "level": "L2",
+      "evidence": "derived",
+      "durability": "durable",
+      "external": {
+        "aisvs": [],
+        "asi": []
+      },
+      "bindings": []
+    },
+    {
+      "id": "PAT-05-06",
+      "pillar": "05",
+      "title": "Decouple UI connection from execution",
+      "title_zh": "把 UI 连接和执行解开",
+      "fixes": [
+        "DEF-05-01"
+      ],
+      "checks": [
+        "CHK-05-01"
+      ],
+      "level": "L1",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [],
+        "asi": []
+      },
+      "bindings": []
+    },
+    {
+      "id": "PAT-05-07",
+      "pillar": "05",
+      "title": "Immutable plan revisions",
+      "title_zh": "计划修订不可变",
+      "fixes": [
+        "DEF-05-02"
+      ],
+      "checks": [
+        "CHK-05-07"
+      ],
+      "level": "L2",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [],
+        "asi": []
+      },
+      "bindings": []
+    },
+    {
+      "id": "PAT-05-08",
+      "pillar": "05",
+      "title": "Deadline & cancellation propagation",
+      "title_zh": "截止时间与取消要向下传播",
+      "fixes": [
+        "DEF-05-03"
+      ],
+      "checks": [
+        "CHK-05-03"
+      ],
+      "level": "L2",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [],
+        "asi": []
+      },
+      "bindings": []
+    },
+    {
+      "id": "PAT-05-09",
+      "pillar": "05",
+      "title": "Rollback before failure write",
+      "title_zh": "先回滚，再写失败",
+      "fixes": [],
+      "checks": [
+        "CHK-05-08"
+      ],
+      "level": "L2",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [],
+        "asi": []
+      },
+      "bindings": [
+        "sqlalchemy"
+      ]
+    },
+    {
+      "id": "PAT-06-01",
+      "pillar": "06",
+      "title": "Encode the Time & Budget Ledger as a Contract Test",
+      "title_zh": "把时间与预算总账写成契约测试",
+      "fixes": [
+        "DEF-06-02"
+      ],
+      "checks": [
+        "CHK-06-01"
+      ],
+      "level": "L2",
+      "evidence": "derived",
+      "durability": "durable",
+      "external": {
+        "aisvs": [
+          "9.1.1"
+        ],
+        "asi": []
+      },
+      "bindings": [
+        "celery"
+      ]
+    },
+    {
+      "id": "PAT-06-02",
+      "pillar": "06",
+      "title": "Zero unbounded clients",
+      "title_zh": "客户端不许无界",
+      "fixes": [],
+      "checks": [
+        "CHK-06-05"
+      ],
+      "level": "L1",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [],
+        "asi": []
+      },
+      "bindings": [
+        "python"
+      ]
+    },
+    {
+      "id": "PAT-06-03",
+      "pillar": "06",
+      "title": "Classify before retrying, and give retries one owner",
+      "title_zh": "先分类再重试，重试只有一个主人",
+      "fixes": [
+        "DEF-06-04"
+      ],
+      "checks": [
+        "CHK-06-04"
+      ],
+      "level": "L2",
+      "evidence": "derived",
+      "durability": "durable",
+      "external": {
+        "aisvs": [],
+        "asi": []
+      },
+      "bindings": []
+    },
+    {
+      "id": "PAT-06-04",
+      "pillar": "06",
+      "title": "Never blindly retry `RESULT_UNKNOWN` on mutations",
+      "title_zh": "变更类操作遇到 `RESULT_UNKNOWN` 时禁止盲目重试",
+      "fixes": [
+        "DEF-06-04"
+      ],
+      "checks": [
+        "CHK-06-02",
+        "CHK-06-04"
+      ],
+      "level": "L2",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [],
+        "asi": []
+      },
+      "bindings": []
+    },
+    {
+      "id": "PAT-06-05",
+      "pillar": "06",
+      "title": "Parameter-aware tiered loop breakers",
+      "title_zh": "感知参数的分级循环熔断",
+      "fixes": [
+        "DEF-06-01"
+      ],
+      "checks": [
+        "CHK-06-03"
+      ],
+      "level": "L1",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [
+          "9.1.2"
+        ],
+        "asi": []
+      },
+      "bindings": []
+    },
+    {
+      "id": "PAT-06-06",
+      "pillar": "06",
+      "title": "Three-layer blast-radius governance",
+      "title_zh": "三层爆炸半径治理",
+      "fixes": [],
+      "checks": [
+        "CHK-06-06"
+      ],
+      "level": "L2",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [
+          "9.1.1",
+          "9.2.3",
+          "9.2.4",
+          "9.6.3"
+        ],
+        "asi": [
+          "ASI08"
+        ]
+      },
+      "bindings": []
+    },
+    {
+      "id": "PAT-06-07",
+      "pillar": "06",
+      "title": "Soft-timeout signals must reach cleanup",
+      "title_zh": "软超时信号必须能走到清理逻辑",
+      "fixes": [
+        "DEF-06-03"
+      ],
+      "checks": [
+        "CHK-06-07"
+      ],
+      "level": "L2",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [],
+        "asi": []
+      },
+      "bindings": [
+        "celery"
+      ]
+    },
+    {
+      "id": "PAT-07-01",
+      "pillar": "07",
+      "title": "Lease + Heartbeat + Monotonic Fencing Token (`generation`)",
+      "title_zh": "Lease + Heartbeat + 单调 Fencing Token（`generation`）",
+      "fixes": [
+        "DEF-07-02"
+      ],
+      "checks": [
+        "CHK-07-02"
+      ],
+      "level": "L2",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [],
+        "asi": []
+      },
+      "bindings": []
+    },
+    {
+      "id": "PAT-07-02",
+      "pillar": "07",
+      "title": "Single execution owner per domain object",
+      "title_zh": "每个领域对象只有一个执行所有者",
+      "fixes": [
+        "DEF-07-02"
+      ],
+      "checks": [
+        "CHK-07-01"
+      ],
+      "level": "L2",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [],
+        "asi": []
+      },
+      "bindings": [
+        "postgresql"
+      ]
+    },
+    {
+      "id": "PAT-07-03",
+      "pillar": "07",
+      "title": "Local transaction + Outbox / Idempotent Inbox over 2PC",
+      "title_zh": "本地事务 + Outbox / 幂等 Inbox，替代 2PC",
+      "fixes": [],
+      "checks": [
+        "CHK-07-05"
+      ],
+      "level": "L2",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [],
+        "asi": []
+      },
+      "bindings": []
+    },
+    {
+      "id": "PAT-07-04",
+      "pillar": "07",
+      "title": "Hot vs cold storage separation",
+      "title_zh": "热存储与冷存储分离",
+      "fixes": [],
+      "checks": [
+        "CHK-07-06"
+      ],
+      "level": "L2",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [],
+        "asi": []
+      },
+      "bindings": []
+    },
+    {
+      "id": "PAT-07-05",
+      "pillar": "07",
+      "title": "Single schema authority",
+      "title_zh": "单一 schema 权威",
+      "fixes": [
+        "DEF-07-04"
+      ],
+      "checks": [
+        "CHK-07-01",
+        "CHK-07-04"
+      ],
+      "level": "L2",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [],
+        "asi": []
+      },
+      "bindings": [
+        "postgresql",
+        "sqlalchemy"
+      ]
+    },
+    {
+      "id": "PAT-07-06",
+      "pillar": "07",
+      "title": "Advance cursors only after side effects succeed",
+      "title_zh": "游标只在副作用成功之后前移",
+      "fixes": [
+        "DEF-07-03"
+      ],
+      "checks": [
+        "CHK-07-07"
+      ],
+      "level": "L2",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [],
+        "asi": []
+      },
+      "bindings": []
+    },
+    {
+      "id": "PAT-07-07",
+      "pillar": "07",
+      "title": "No lock or transaction across a remote call",
+      "title_zh": "锁和事务不得跨越远程调用",
+      "fixes": [
+        "DEF-07-01"
+      ],
+      "checks": [
+        "CHK-07-03"
+      ],
+      "level": "L2",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [],
+        "asi": []
+      },
+      "bindings": [
+        "postgresql"
+      ]
+    },
+    {
+      "id": "PAT-08-01",
+      "pillar": "08",
+      "title": "Unified profile-based sandboxes over heavy bespoke MCP engines",
+      "title_zh": "用统一的 Profile 沙箱替代沉重的定制 MCP 引擎",
+      "fixes": [
+        "DEF-08-01"
+      ],
+      "checks": [
+        "CHK-08-01",
+        "CHK-08-04"
+      ],
+      "level": "L1",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [],
+        "asi": []
+      },
+      "bindings": []
+    },
+    {
+      "id": "PAT-08-02",
+      "pillar": "08",
+      "title": "Hardened container baseline",
+      "title_zh": "加固的容器基线",
+      "fixes": [
+        "DEF-08-03",
+        "DEF-08-04"
+      ],
+      "checks": [
+        "CHK-08-02",
+        "CHK-08-03",
+        "CHK-08-04"
+      ],
+      "level": "L1",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [
+          "9.3.1"
+        ],
+        "asi": [
+          "ASI05"
+        ]
+      },
+      "bindings": [
+        "docker",
+        "kubernetes"
+      ]
+    },
+    {
+      "id": "PAT-08-03",
+      "pillar": "08",
+      "title": "Isolation tier follows what runs, not convenience",
+      "title_zh": "隔离级别取决于跑的是什么，不取决于方便与否",
+      "fixes": [],
+      "checks": [
+        "CHK-08-06"
+      ],
+      "level": "L2",
+      "evidence": "derived",
+      "durability": "durable",
+      "external": {
+        "aisvs": [
+          "9.3.1"
+        ],
+        "asi": [
+          "ASI05"
+        ]
+      },
+      "bindings": []
+    },
+    {
+      "id": "PAT-08-04",
+      "pillar": "08",
+      "title": "Long-path transport resilience",
+      "title_zh": "长路径传输要能扛住",
+      "fixes": [
+        "DEF-08-02"
+      ],
+      "checks": [
+        "CHK-08-07"
+      ],
+      "level": "L2",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [],
+        "asi": []
+      },
+      "bindings": [
+        "openssh",
+        "python"
+      ]
+    },
+    {
+      "id": "PAT-08-05",
+      "pillar": "08",
+      "title": "Build-time dependencies only",
+      "title_zh": "依赖只在构建期安装",
+      "fixes": [
+        "DEF-03-04"
+      ],
+      "checks": [
+        "CHK-08-08"
+      ],
+      "level": "L1",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [],
+        "asi": []
+      },
+      "bindings": []
+    },
+    {
+      "id": "PAT-08-06",
+      "pillar": "08",
+      "title": "Session binding & workspace reconciliation",
+      "title_zh": "会话绑定与工作区对账",
+      "fixes": [],
+      "checks": [
+        "CHK-08-09"
+      ],
+      "level": "L2",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [],
+        "asi": []
+      },
+      "bindings": []
+    },
+    {
+      "id": "PAT-08-07",
+      "pillar": "08",
+      "title": "Shared-cache trust partitioning",
+      "title_zh": "共享缓存按信任边界分区",
+      "fixes": [],
+      "checks": [
+        "CHK-08-05"
+      ],
+      "level": "L2",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [],
+        "asi": []
+      },
+      "bindings": []
+    },
+    {
+      "id": "PAT-09-01",
+      "pillar": "09",
+      "title": "Tiered Tool ABI (Fixed Primitives + Controlled Sandbox + Crystallization)",
+      "title_zh": "分层工具 ABI（固定原语 + 受控沙箱 + 结晶）",
+      "fixes": [
+        "DEF-09-01"
+      ],
+      "checks": [
+        "CHK-09-05"
+      ],
+      "level": "L1",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [],
+        "asi": []
+      },
+      "bindings": []
+    },
+    {
+      "id": "PAT-09-02",
+      "pillar": "09",
+      "title": "Onion middleware pipeline",
+      "title_zh": "每次工具调用都走洋葱中间件",
+      "fixes": [
+        "DEF-09-02"
+      ],
+      "checks": [
+        "CHK-09-02"
+      ],
+      "level": "L1",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [
+          "10.4.1",
+          "10.4.5"
+        ],
+        "asi": []
+      },
+      "bindings": []
+    },
+    {
+      "id": "PAT-09-03",
+      "pillar": "09",
+      "title": "Make errors actionable for the agent",
+      "title_zh": "让错误对 Agent 可操作",
+      "fixes": [
+        "DEF-09-03"
+      ],
+      "checks": [
+        "CHK-09-03"
+      ],
+      "level": "L1",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [],
+        "asi": []
+      },
+      "bindings": []
+    },
+    {
+      "id": "PAT-09-04",
+      "pillar": "09",
+      "title": "Worst-case-by-default signed manifests",
+      "title_zh": "默认取最严值的签名清单",
+      "fixes": [
+        "DEF-09-04"
+      ],
+      "checks": [
+        "CHK-09-01",
+        "CHK-09-04"
+      ],
+      "level": "L2",
+      "evidence": "derived",
+      "durability": "durable",
+      "external": {
+        "aisvs": [
+          "9.2.3",
+          "9.3.3",
+          "9.3.4",
+          "10.4.8"
+        ],
+        "asi": [
+          "ASI02",
+          "ASI04"
+        ]
+      },
+      "bindings": []
+    },
+    {
+      "id": "PAT-09-05",
+      "pillar": "09",
+      "title": "Protocol-specific MCP/A2A authorization",
+      "title_zh": "按协议区分的 MCP / A2A 授权",
+      "fixes": [],
+      "checks": [
+        "CHK-09-04"
+      ],
+      "level": "L2",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [],
+        "asi": [
+          "ASI03"
+        ]
+      },
+      "bindings": []
+    },
+    {
+      "id": "PAT-09-06",
+      "pillar": "09",
+      "title": "Hard tool-surface caps",
+      "title_zh": "工具表面硬上限",
+      "fixes": [
+        "DEF-09-01"
+      ],
+      "checks": [
+        "CHK-09-06"
+      ],
+      "level": "L1",
+      "evidence": "single-system",
+      "durability": "model-dependent",
+      "external": {
+        "aisvs": [],
+        "asi": []
+      },
+      "bindings": []
+    },
+    {
+      "id": "PAT-10-01",
+      "pillar": "10",
+      "title": "Server-bound identity, attenuating delegation & opaque `SecretRef`",
+      "title_zh": "服务端绑定身份、衰减委托与不透明 `SecretRef`",
+      "fixes": [
+        "DEF-10-03"
+      ],
+      "checks": [
+        "CHK-10-01",
+        "CHK-10-04"
+      ],
+      "level": "L1",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [
+          "9.4.1",
+          "9.5.2",
+          "9.5.3",
+          "9.5.4"
+        ],
+        "asi": [
+          "ASI03"
+        ]
+      },
+      "bindings": []
+    },
+    {
+      "id": "PAT-10-02",
+      "pillar": "10",
+      "title": "Taint-aware read/write & egress separation",
+      "title_zh": "感知污点的读写与出站分离",
+      "fixes": [
+        "DEF-10-01",
+        "DEF-10-02"
+      ],
+      "checks": [
+        "CHK-10-02"
+      ],
+      "level": "L2",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [
+          "2.1.2",
+          "9.3.5"
+        ],
+        "asi": [
+          "ASI01"
+        ]
+      },
+      "bindings": []
+    },
+    {
+      "id": "PAT-10-03",
+      "pillar": "10",
+      "title": "Atomic single-use approvals & out-of-band containment",
+      "title_zh": "原子的一次性批准与带外遏制",
+      "fixes": [],
+      "checks": [
+        "CHK-10-01",
+        "CHK-10-03"
+      ],
+      "level": "L2",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [
+          "9.2.1",
+          "9.2.8",
+          "9.6.3"
+        ],
+        "asi": [
+          "ASI10"
+        ]
+      },
+      "bindings": []
+    },
+    {
+      "id": "PAT-10-04",
+      "pillar": "10",
+      "title": "Bounded structured parsing",
+      "title_zh": "有界的结构化解析",
+      "fixes": [
+        "DEF-10-05"
+      ],
+      "checks": [
+        "CHK-10-05"
+      ],
+      "level": "L1",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [],
+        "asi": []
+      },
+      "bindings": []
+    },
+    {
+      "id": "PAT-10-05",
+      "pillar": "10",
+      "title": "Verify guard data liveness",
+      "title_zh": "核验守卫的数据活性",
+      "fixes": [
+        "DEF-10-04"
+      ],
+      "checks": [
+        "CHK-10-06"
+      ],
+      "level": "L2",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [],
+        "asi": []
+      },
+      "bindings": []
+    },
+    {
+      "id": "PAT-11-01",
+      "pillar": "11",
+      "title": "End-to-end correlated traces & immutable LLM snapshots",
+      "title_zh": "端到端关联 trace 与不可变 LLM 快照",
+      "fixes": [
+        "DEF-11-01"
+      ],
+      "checks": [
+        "CHK-11-01",
+        "CHK-11-04"
+      ],
+      "level": "L1",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [],
+        "asi": []
+      },
+      "bindings": []
+    },
+    {
+      "id": "PAT-11-02",
+      "pillar": "11",
+      "title": "Three-tier hard budget fence (reserved & reconciled across parallel workers)",
+      "title_zh": "三层硬预算围栏（跨并行 Worker 预留并对账）",
+      "fixes": [
+        "DEF-11-01",
+        "DEF-11-02"
+      ],
+      "checks": [
+        "CHK-11-02"
+      ],
+      "level": "L1",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [
+          "9.1.2"
+        ],
+        "asi": [
+          "ASI08"
+        ]
+      },
+      "bindings": []
+    },
+    {
+      "id": "PAT-11-03",
+      "pillar": "11",
+      "title": "Observable degradation (never fake zeros)",
+      "title_zh": "降级必须可观察（禁止伪造零）",
+      "fixes": [
+        "DEF-11-03",
+        "DEF-11-04"
+      ],
+      "checks": [
+        "CHK-11-03"
+      ],
+      "level": "L1",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [],
+        "asi": []
+      },
+      "bindings": []
+    },
+    {
+      "id": "PAT-11-04",
+      "pillar": "11",
+      "title": "Idle-staging sanity audit",
+      "title_zh": "预发空闲健全性审计",
+      "fixes": [
+        "DEF-03-01"
+      ],
+      "checks": [
+        "CHK-03-04"
+      ],
+      "level": "L2",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [],
+        "asi": []
+      },
+      "bindings": []
+    },
+    {
+      "id": "PAT-12-01",
+      "pillar": "12",
+      "title": "Layered Evaluation Strategy",
+      "title_zh": "分层评测策略",
+      "fixes": [],
+      "checks": [
+        "CHK-12-01"
+      ],
+      "level": "L1",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [],
+        "asi": []
+      },
+      "bindings": []
+    },
+    {
+      "id": "PAT-12-02",
+      "pillar": "12",
+      "title": "Triangular anti-Goodhart metrics",
+      "title_zh": "三角制衡、对抗 Goodhart 的指标",
+      "fixes": [
+        "DEF-12-02"
+      ],
+      "checks": [
+        "CHK-12-02"
+      ],
+      "level": "L2",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [],
+        "asi": []
+      },
+      "bindings": []
+    },
+    {
+      "id": "PAT-12-03",
+      "pillar": "12",
+      "title": "Distinguish `pass@k` from consistency `pass^k` & maintain holdout sets",
+      "title_zh": "区分 `pass@k` 与一致性 `pass^k`，并保持留出集",
+      "fixes": [],
+      "checks": [
+        "CHK-12-04"
+      ],
+      "level": "L2",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [],
+        "asi": []
+      },
+      "bindings": []
+    },
+    {
+      "id": "PAT-12-04",
+      "pillar": "12",
+      "title": "Treat every behavioral component change as a high-risk release",
+      "title_zh": "每一次行为组件变更都按高风险发布处理",
+      "fixes": [
+        "DEF-12-01"
+      ],
+      "checks": [
+        "CHK-12-01"
+      ],
+      "level": "L2",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [],
+        "asi": []
+      },
+      "bindings": []
+    },
+    {
+      "id": "PAT-12-05",
+      "pillar": "12",
+      "title": "Asymmetric self-learning (treat learned rules like untrusted code)",
+      "title_zh": "不对称自学习（把学到的规则当成不可信代码）",
+      "fixes": [
+        "DEF-12-03"
+      ],
+      "checks": [
+        "CHK-12-03"
+      ],
+      "level": "L3",
+      "evidence": "single-system",
+      "durability": "durable",
+      "external": {
+        "aisvs": [
+          "8.3.3",
+          "9.2.5"
+        ],
+        "asi": [
+          "ASI06"
+        ]
+      },
+      "bindings": []
+    }
+  ],
+  "checks": [
+    {
+      "id": "CHK-01-01",
+      "pillar": "01",
+      "text": "Streaming SSE endpoints explicitly bypass GZip/buffering middleware.",
+      "text_zh": "流式 SSE 端点显式绕过 GZip / 缓冲中间件。",
+      "verifies": [
+        "PAT-01-04"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-01-02",
+      "pillar": "01",
+      "text": "Provider upgrades pass a fixed multi-turn protocol test (including reasoning blocks, `EMPTY_RESPONSE`, and parallel tool calls).",
+      "text_zh": "供应商升级要通过固定的多轮协议测试（含推理块、`EMPTY_RESPONSE` 与并行工具调用）。",
+      "verifies": [
+        "PAT-01-02",
+        "PAT-01-03"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-01-03",
+      "pillar": "01",
+      "text": "Tool arguments are validated against closed schemas (bounded JSON depth, bounded node count, no external `$ref`, linear-time regexes).",
+      "text_zh": "工具参数按封闭 schema 校验（JSON 深度有界、节点数有界、无外部 `$ref`、正则为线性时间）。",
+      "verifies": [
+        "PAT-01-01"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-01-04",
+      "pillar": "01",
+      "text": "Tests fail on any leaked-client warning raised by the runtime.",
+      "text_zh": "运行时发出任何客户端泄漏告警，测试都会失败。",
+      "verifies": [
+        "PAT-01-05"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-02-01",
+      "pillar": "02",
+      "text": "Compaction thresholds derive from the active model's real context window, and a contract test asserts `protected budget < threshold <= ceiling` for every configured model. Probe: [`probes/compaction_threshold.py`](../probes/compaction_threshold.py).",
+      "text_zh": "压缩阈值从当前模型的真实上下文窗口得出，并有契约测试对每个已配置的模型断言 `protected budget < threshold <= ceiling`。探针：[`probes/compaction_threshold.py`](../probes/compaction_threshold.py)。",
+      "verifies": [
+        "PAT-02-03"
+      ],
+      "probe": "probes/compaction_threshold.py"
+    },
+    {
+      "id": "CHK-02-02",
+      "pillar": "02",
+      "text": "External/untrusted content stays in its own lane with provenance, and a negative test shows an instruction embedded in a tool result never reaches the system position.",
+      "text_zh": "外部 / 不可信内容留在自己的车道里并标上来源，并有负向测试证明工具结果里夹带的指令到不了 system 位置。",
+      "verifies": [
+        "PAT-02-01",
+        "PAT-02-02"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-02-03",
+      "pillar": "02",
+      "text": "Large tool payloads spill to retrievable references rather than silently truncating critical security artifacts (JWTs, traces, PoCs).",
+      "text_zh": "大型工具载荷溢出为可回读引用，而不是静默截断关键安全产物（JWT、trace、PoC）。",
+      "verifies": [
+        "PAT-02-05"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-02-04",
+      "pillar": "02",
+      "text": "Context snapshots can be replayed post-hoc showing exactly which revision of facts and redactions informed a decision.",
+      "text_zh": "上下文快照可以事后回放，精确显示某次决策依据的是哪一版事实和哪一次脱敏。",
+      "verifies": [
+        "PAT-02-01"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-02-05",
+      "pillar": "02",
+      "text": "Deletion and quarantine tests verify cross-tenant retrieval fails and deleted/quarantined memories disappear from derived vector indexes and cannot restore revoked authority.",
+      "text_zh": "删除与隔离测试证明跨租户检索失败，已删除 / 已隔离的记忆从派生向量索引中消失，且不能恢复已撤销的权威。",
+      "verifies": [
+        "PAT-02-07"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-02-06",
+      "pillar": "02",
+      "text": "A long-session test shows the most recent tool outputs survive compaction in full, older ones degrade to summaries and then to retrievable references, and the conversation spine is touched last.",
+      "text_zh": "长会话测试证明：最近的工具输出在压缩后保持完整，更早的输出先降成摘要、再降成可回读引用，对话主干最后才被动到。",
+      "verifies": [
+        "PAT-02-04"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-02-07",
+      "pillar": "02",
+      "text": "For a dataset larger than the context budget, the agent's count or comparison matches ground truth, and the trace shows a script or query produced it rather than the model.",
+      "text_zh": "面对超过上下文预算的数据集，Agent 给出的计数或比较结果与真值一致，并且 trace 显示结果出自脚本或查询，而不是模型。",
+      "verifies": [
+        "PAT-02-06"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-03-01",
+      "pillar": "03",
+      "text": "Contract test asserts the full cross-process DB connection pool ledger. Probe: [`probes/capacity_ledger.py`](../probes/capacity_ledger.py).",
+      "text_zh": "契约测试断言完整的跨进程 DB 连接池总账。探针：[`probes/capacity_ledger.py`](../probes/capacity_ledger.py)。",
+      "verifies": [
+        "PAT-03-02"
+      ],
+      "probe": "probes/capacity_ledger.py"
+    },
+    {
+      "id": "CHK-03-02",
+      "pillar": "03",
+      "text": "Unit test asserts `<60s` periodic tasks use read-only probes and disable result-store writes.",
+      "text_zh": "单测断言周期短于 60 秒的任务使用只读探针，并关闭结果存储写入。",
+      "verifies": [
+        "PAT-03-04"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-03-03",
+      "pillar": "03",
+      "text": "Static lint forbids synchronous database sessions inside asynchronous handlers.",
+      "text_zh": "静态检查禁止在异步处理函数内使用同步数据库 session。",
+      "verifies": [
+        "PAT-03-06"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-03-04",
+      "pillar": "03",
+      "text": "Staging idle telemetry checked with zero traffic: database, cache, and task rates must stay near zero.",
+      "text_zh": "预发空闲遥测在零流量下检查：数据库、缓存和任务速率必须接近于零。",
+      "verifies": [
+        "PAT-03-04",
+        "PAT-11-04"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-03-05",
+      "pillar": "03",
+      "text": "A load test saturates the queue for long-running agent jobs and shows interactive requests still meet their latency target.",
+      "text_zh": "压测把长时 Agent 作业的队列打满，并证明交互请求仍然达到延迟目标。",
+      "verifies": [
+        "PAT-03-01"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-03-06",
+      "pillar": "03",
+      "text": "A shutdown test sends the termination signal to a worker in the middle of a task and shows the signal reaches the server process, the task checkpoints within the grace period, and it resumes under a new attempt; the liveness probe is shown not to depend on the database or broker.",
+      "text_zh": "退出测试在任务进行到一半时向 Worker 发送终止信号，并证明：信号送到了服务进程，任务在宽限期内做了检查点，并在新的尝试下续跑；同时证明存活探针不依赖数据库或 broker。",
+      "verifies": [
+        "PAT-03-03"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-03-07",
+      "pillar": "03",
+      "text": "A worker started against a database at the wrong schema migration version, or with a tenant mode that contradicts its configuration, refuses to consume any message.",
+      "text_zh": "面对 schema 迁移版本不对的数据库，或租户模式与配置矛盾时，Worker 启动后拒绝消费任何消息。",
+      "verifies": [
+        "PAT-03-05"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-04-01",
+      "pillar": "04",
+      "text": "Sub-agent prompts are self-contained (`TaskEnvelope`) and explicitly forbid nested sub-agent spawning.",
+      "text_zh": "子 Agent 的 Prompt 自包含（`TaskEnvelope`），并显式禁止嵌套孵化子 Agent。",
+      "verifies": [
+        "PAT-04-01",
+        "PAT-04-02"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-04-02",
+      "pillar": "04",
+      "text": "Blackboard writes enforce single-writer ownership and emit `conflict` on disagreement; external untrusted data cannot directly write decisions.",
+      "text_zh": "黑板写入执行单写者所有权，分歧时发出 `conflict`；外部不可信数据不能直接写决策。",
+      "verifies": [
+        "PAT-04-03"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-04-03",
+      "pillar": "04",
+      "text": "Final reports deterministically include unresolved items and unverified runs from the delegation ledger.",
+      "text_zh": "最终报告确定性地包含委派账本里的未决项和未核验运行。",
+      "verifies": [
+        "PAT-04-03"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-04-04",
+      "pillar": "04",
+      "text": "HITL approval cards show blast radius + rollback and track review dwell time.",
+      "text_zh": "HITL 审批卡展示爆炸半径与回滚路径，并记录审阅停留时间。",
+      "verifies": [
+        "PAT-04-04"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-05-01",
+      "pillar": "05",
+      "text": "Closing the browser or restarting the API process does not interrupt an in-flight agent execution.",
+      "text_zh": "关闭浏览器或重启 API 进程不会打断飞行中的 Agent 执行。",
+      "verifies": [
+        "PAT-05-06"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-05-02",
+      "pillar": "05",
+      "text": "Every state transition is persisted atomically and checked against a transition table that rejects illegal moves; every resting state (`CHECKPOINTED`, `CANCELLING`, `RESULT_UNKNOWN`) has an owner and a deadline.",
+      "text_zh": "每一次状态转移都原子持久化，并对照一张拒绝非法转移的转移表做校验；每个驻留态（`CHECKPOINTED`、`CANCELLING`、`RESULT_UNKNOWN`）都有负责人和期限。",
+      "verifies": [
+        "PAT-05-02",
+        "PAT-05-03"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-05-03",
+      "pillar": "05",
+      "text": "Cancellation test proves child workers and sandbox processes terminate and release resources.",
+      "text_zh": "取消测试证明子 Worker 和沙箱进程会终止并释放资源。",
+      "verifies": [
+        "PAT-05-08"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-05-04",
+      "pillar": "05",
+      "text": "Crash-recovery test restarts a worker mid-run and verifies clean resume: completed steps are not repeated, and unresolved effects are reconciled before the model continues.",
+      "text_zh": "崩溃恢复测试在运行中途重启 Worker，并核验干净续跑：已完成步骤不会重复执行，未定论的副作用在模型继续之前先完成对账。",
+      "verifies": [
+        "PAT-05-05"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-05-05",
+      "pillar": "05",
+      "text": "For a finished run, every recorded external effect can be traced from its `ActionInvocation` up through attempt, execution, task and plan version to the goal, and no record is orphaned.",
+      "text_zh": "对一次已结束的运行，每一个已记录的外部副作用都能从它的 `ActionInvocation` 一路向上追到尝试、执行、任务、计划版本和目标，没有孤儿记录。",
+      "verifies": [
+        "PAT-05-01"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-05-06",
+      "pillar": "05",
+      "text": "A batch action that succeeds on some targets and fails on others is recorded as one invocation per target, each with its own outcome.",
+      "text_zh": "一个在部分目标上成功、部分目标上失败的批量动作，按每个目标一条调用记录来保存，各自带有自己的结果。",
+      "verifies": [
+        "PAT-05-04"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-05-07",
+      "pillar": "05",
+      "text": "Re-planning in the middle of a run creates a new `PlanVersion`; a test shows the earlier version is unchanged and still readable.",
+      "text_zh": "运行中途重新规划会生成新的 `PlanVersion`；测试证明先前的版本没有被改动，仍然可以读取。",
+      "verifies": [
+        "PAT-05-07"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-05-08",
+      "pillar": "05",
+      "text": "A test injects a database error in the middle of a task and shows the execution ends in a failure state instead of staying `RUNNING`.",
+      "text_zh": "测试在任务中途注入一次数据库错误，并证明执行以失败状态结束，而不是停留在 `RUNNING`。",
+      "verifies": [
+        "PAT-05-09"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-06-01",
+      "pillar": "06",
+      "text": "Automated contract test enforces the Time & Budget Ledger rules against deployed configuration, including retry multiplication; a value it cannot read fails the test. Probe: [`probes/time_budget_ledger.py`](../probes/time_budget_ledger.py).",
+      "text_zh": "自动化契约测试对已部署的配置执行时间与预算总账的规则，包含重试乘数；测试读不到的值会使测试失败。探针：[`probes/time_budget_ledger.py`](../probes/time_budget_ledger.py)。",
+      "verifies": [
+        "PAT-06-01"
+      ],
+      "probe": "probes/time_budget_ledger.py"
+    },
+    {
+      "id": "CHK-06-02",
+      "pillar": "06",
+      "text": "Every mutating tool records its intent before sending and defines an idempotency key + read-only state probe (and compensation action where supported).",
+      "text_zh": "每个变更类工具都在发送之前记录意图，并定义幂等键和只读状态探针（供应商支持时还要有补偿动作）。",
+      "verifies": [
+        "PAT-06-04"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-06-03",
+      "pillar": "06",
+      "text": "Loop detector hashes `(tool_name, canonical_args)` and terminates cleanly.",
+      "text_zh": "循环检测器对 `(tool_name, canonical_args)` 做哈希，并能干净终止。",
+      "verifies": [
+        "PAT-06-05"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-06-04",
+      "pillar": "06",
+      "text": "Non-idempotent frontend/backend POSTs never auto-retry without an idempotency key.",
+      "text_zh": "非幂等的前后端 POST 在没有幂等键时禁止自动重试。",
+      "verifies": [
+        "PAT-06-03",
+        "PAT-06-04"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-06-05",
+      "pillar": "06",
+      "text": "At start-up every LLM, HTTP and cache client reports explicit connect, read, write and pool timeouts; a client with an unset timeout fails the check.",
+      "text_zh": "启动时，每个 LLM、HTTP 和缓存客户端都报告显式的 connect、read、write 和 pool 超时；有任何一个超时未设置，检查即失败。",
+      "verifies": [
+        "PAT-06-02"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-06-06",
+      "pillar": "06",
+      "text": "A planted run that tries to exceed the hourly action cap, touch a protected asset, and act after the emergency stop is triggered is blocked at each layer without the model's cooperation.",
+      "text_zh": "一次植入的运行试图超出每小时动作上限、触碰受保护资产，并在急停触发之后继续动作；它在每一层都被拦下，且不需要模型配合。",
+      "verifies": [
+        "PAT-06-06"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-06-07",
+      "pillar": "06",
+      "text": "A test raises the soft-timeout signal inside a task whose code has a generic exception handler and shows that cleanup runs and the signal propagates.",
+      "text_zh": "测试在一个带有通用异常处理的任务里触发软超时信号，并证明清理逻辑被执行，信号继续向外传播。",
+      "verifies": [
+        "PAT-06-07"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-07-01",
+      "pillar": "07",
+      "text": "Concurrency & row-lock tests run against the production database engine (not an embedded substitute).",
+      "text_zh": "并发与行锁测试跑在生产数据库引擎上（不是嵌入式替代品）。",
+      "verifies": [
+        "PAT-07-02",
+        "PAT-07-05"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-07-02",
+      "pillar": "07",
+      "text": "Every worker state update checks a monotonic fencing token / `generation`.",
+      "text_zh": "每一次 Worker 状态更新都检查单调 fencing token / `generation`。",
+      "verifies": [
+        "PAT-07-01"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-07-03",
+      "pillar": "07",
+      "text": "Zero DB transactions or row locks stay open across remote HTTP/LLM awaits.",
+      "text_zh": "没有任何数据库事务或行锁跨越远程 HTTP / LLM 的 `await` 保持打开。",
+      "verifies": [
+        "PAT-07-07"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-07-04",
+      "pillar": "07",
+      "text": "Startup verifies the schema migration version and forbids runtime schema auto-creation.",
+      "text_zh": "启动时核验 schema 迁移版本，并禁止运行时自动建表。",
+      "verifies": [
+        "PAT-07-05"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-07-05",
+      "pillar": "07",
+      "text": "A crash between the state commit and the event publication loses no event, and delivering the same event twice changes consumer state once.",
+      "text_zh": "在状态提交和事件发布之间崩溃不会丢事件；同一事件重复投递，消费者状态只变化一次。",
+      "verifies": [
+        "PAT-07-03"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-07-06",
+      "pillar": "07",
+      "text": "An architecture test fails the build when request-path code queries the analytical store.",
+      "text_zh": "请求路径上的代码一旦查询分析存储，架构测试就让构建失败。",
+      "verifies": [
+        "PAT-07-04"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-07-07",
+      "pillar": "07",
+      "text": "A test fails the downstream write for one polled event and shows the cursor does not advance and the event is delivered again.",
+      "text_zh": "测试让某个轮询到的事件的下游写入失败，并证明游标没有前移，该事件会被再次投递。",
+      "verifies": [
+        "PAT-07-06"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-08-01",
+      "pillar": "08",
+      "text": "Sandbox images are pinned by immutable `@sha256:...` digest (never `:latest`).",
+      "text_zh": "沙箱镜像按不可变 `@sha256:...` 摘要钉死（禁止 `:latest`）。",
+      "verifies": [
+        "PAT-08-01"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-08-02",
+      "pillar": "08",
+      "text": "Default sandbox runs with no network (or a strict egress firewall blocking RFC1918, loopback, and `169.254.169.254`).",
+      "text_zh": "默认沙箱不联网运行（或用严格出站防火墙阻断 RFC1918、回环和 `169.254.169.254`）。",
+      "verifies": [
+        "PAT-08-02"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-08-03",
+      "pillar": "08",
+      "text": "Negative container test verifies the UID that runs agent commands cannot read host secrets, mounted SA tokens, or `/proc/1/environ`.",
+      "text_zh": "容器负向测试证明执行 Agent 命令的 UID 读不到宿主机密钥、挂载的 SA token 或 `/proc/1/environ`。",
+      "verifies": [
+        "PAT-08-02"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-08-04",
+      "pillar": "08",
+      "text": "Hard CPU, memory, PID, disk, and wall-clock caps are enforced outside the guest process.",
+      "text_zh": "CPU、内存、PID、磁盘和墙钟硬上限在客户进程之外强制执行。",
+      "verifies": [
+        "PAT-08-01",
+        "PAT-08-02"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-08-05",
+      "pillar": "08",
+      "text": "Shared caches are mounted read-only or trust-partitioned, and consecutive eval trials prove zero cross-trial filesystem or cache contamination.",
+      "text_zh": "共享缓存只读挂载或按信任分区，连续评测试验证明文件系统和缓存零交叉污染。",
+      "verifies": [
+        "PAT-08-07"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-08-06",
+      "pillar": "08",
+      "text": "Every sandbox profile declares its isolation tier, and a test shows a session that runs model-generated commands cannot start on the first tier.",
+      "text_zh": "每个沙箱 Profile 都声明自己的隔离级别，并有测试证明：运行模型生成命令的会话无法在第一档上启动。",
+      "verifies": [
+        "PAT-08-03"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-08-07",
+      "pillar": "08",
+      "text": "A run of at least 100 sequential commands reuses one connection, recovers from a dropped connection with bounded backoff, and decodes invalid bytes without aborting.",
+      "text_zh": "一次至少 100 条顺序命令的运行复用同一条连接，连接中断后以有界退避恢复，遇到非法字节时解码不中断。",
+      "verifies": [
+        "PAT-08-04"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-08-08",
+      "pillar": "08",
+      "text": "Sandboxes and workers start with outbound network disabled; a start-up step that tries to install anything fails the test.",
+      "text_zh": "沙箱和 Worker 在禁用出站网络的情况下启动；启动步骤里只要尝试安装任何东西，测试即失败。",
+      "verifies": [
+        "PAT-08-05"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-08-09",
+      "pillar": "08",
+      "text": "Negative tests show that `..` segments and symlinks leaving the workspace are rejected, and that concurrent writes in one session are serialized.",
+      "text_zh": "负向测试证明：`..` 路径段和指向工作区之外的符号链接会被拒绝，同一会话里的并发写入会被串行化。",
+      "verifies": [
+        "PAT-08-06"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-09-01",
+      "pillar": "09",
+      "text": "Tool risk attributes (`effect`, `reads_sensitivity`, `egress`, `returns_untrusted`) come from an explicit signed manifest, never tool-name substring matching, and an undeclared attribute defaults to its most restrictive value.",
+      "text_zh": "工具风险属性（`effect`、`reads_sensitivity`、`egress`、`returns_untrusted`）来自显式签名清单，禁止按工具名字子串匹配；没有声明的属性默认取最严格的值。",
+      "verifies": [
+        "PAT-09-04"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-09-02",
+      "pillar": "09",
+      "text": "Every tool enforces pagination, size caps, redaction, and spillover references without dropping evidence IDs.",
+      "text_zh": "每个工具都强制分页、大小上限、脱敏和溢出引用，且不丢证据 ID。",
+      "verifies": [
+        "PAT-09-02"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-09-03",
+      "pillar": "09",
+      "text": "Common `4xx`/`429`/`timeout` errors return actionable recovery hints.",
+      "text_zh": "常见的 `4xx` / `429` / `timeout` 错误返回可操作的恢复提示。",
+      "verifies": [
+        "PAT-09-03"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-09-04",
+      "pillar": "09",
+      "text": "MCP server tool digests are verified on connect (fail closed on drift), and HTTP MCP tests reject wrong-audience tokens and token passthrough.",
+      "text_zh": "连接时核验 MCP 服务器工具摘要（漂移则失败关闭），HTTP MCP 测试拒绝错误 audience 的 token 和 token 透传。",
+      "verifies": [
+        "PAT-09-04",
+        "PAT-09-05"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-09-05",
+      "pillar": "09",
+      "text": "The tool catalog records the tier of every exposed tool; a test fails on a tool with no tier and on a raw upstream endpoint exposed directly.",
+      "text_zh": "工具目录记录每个已暴露工具所属的层级；出现没有层级的工具，或被直接暴露的上游原始端点时，测试失败。",
+      "verifies": [
+        "PAT-09-01"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-09-06",
+      "pillar": "09",
+      "text": "A start-up check fails when the number of exposed tools or the total schema bytes exceeds the configured cap, and an evaluation records tool-selection accuracy at that cap.",
+      "text_zh": "暴露的工具数量或 schema 总字节数超过配置的上限时，启动检查失败；并有评测记录该上限下的工具选择准确率。",
+      "verifies": [
+        "PAT-09-06"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-10-01",
+      "pillar": "10",
+      "text": "Negative tests prove cross-tenant IDs, broadened child scopes, `169.254.169.254` SSRF, tampered args, and concurrent approval replays are rejected with an authentication, authorization, or validation failure.",
+      "text_zh": "负向测试证明跨租户 ID、被放宽的子范围、`169.254.169.254` SSRF、被篡改的参数，以及并发批准重放都会以认证、授权或校验失败的形式被拒绝。",
+      "verifies": [
+        "PAT-10-01",
+        "PAT-10-03"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-10-02",
+      "pillar": "10",
+      "text": "High-sensitivity sessions cannot simultaneously read internal secrets/logs and call unrestricted outbound fetch/search tools, write to externally readable destinations, or have model-supplied remote URLs rendered.",
+      "text_zh": "高敏感会话不能在读取内部密钥 / 日志的同时，调用不受限的出站 fetch / 搜索工具、写入外部可读的目的地，或让模型给出的远程 URL 被渲染加载。",
+      "verifies": [
+        "PAT-10-02"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-10-03",
+      "pillar": "10",
+      "text": "Incident containment drills verify out-of-band stop halts queued tasks even when the model is unresponsive and recovery cannot reload quarantined memory.",
+      "text_zh": "事件遏制演练证明：即使模型无响应，带外急停仍能停掉排队任务，且恢复不能重新加载已隔离的记忆。",
+      "verifies": [
+        "PAT-10-03"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-10-04",
+      "pillar": "10",
+      "text": "Secret-scanning + runtime env/`/proc` checks verify zero plaintext leaks.",
+      "text_zh": "密钥扫描加上运行时 env / `/proc` 检查，证明零明文泄漏。",
+      "verifies": [
+        "PAT-10-01"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-10-05",
+      "pillar": "10",
+      "text": "Fuzz tests feed the model-output parser deeply nested JSON, an oversized document, duplicate keys, an external `$ref`, and a regex worst case; each is rejected within a time bound.",
+      "text_zh": "模糊测试向模型输出解析器喂入深度嵌套的 JSON、超大文档、重复键、外部 `$ref`，以及正则最坏情况；每一种都在限定时间内被拒绝。",
+      "verifies": [
+        "PAT-10-04"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-10-06",
+      "pillar": "10",
+      "text": "For every security or budget guard, a test writes through the production code path and shows the guard reads a non-default value, and a negative test shows the guard rejects an attack.",
+      "text_zh": "对每一个安全或预算守卫，都有测试经由生产代码路径写入数据，并证明守卫读到的不是默认值；另有负向测试证明守卫会拒绝一次攻击。",
+      "verifies": [
+        "PAT-10-05"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-11-01",
+      "pillar": "11",
+      "text": "Every agent execution emits correlated trace IDs, per-turn token/latency/ error metrics, and Case/tenant `$` attribution.",
+      "text_zh": "每次 Agent 执行都发出关联 trace ID、逐回合的 token / 延迟 / 错误指标，以及 Case / 租户的 `$` 归属。",
+      "verifies": [
+        "PAT-11-01"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-11-02",
+      "pillar": "11",
+      "text": "Hard per-case and per-tenant spend circuit breakers are verified by a planted runaway-loop test.",
+      "text_zh": "按 Case 和按租户的硬花费熔断，由一次植入的失控循环测试核验。",
+      "verifies": [
+        "PAT-11-02"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-11-03",
+      "pillar": "11",
+      "text": "Dashboards distinguish `0 verified`, `loading`, and `error / missing source` (`null + reason`).",
+      "text_zh": "仪表盘区分 `0 verified`、`loading` 和 `error / missing source`（`null + reason`）。",
+      "verifies": [
+        "PAT-11-03"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-11-04",
+      "pillar": "11",
+      "text": "Logs and traces pass automated secret-redaction tests.",
+      "text_zh": "日志和 trace 通过自动化的密钥脱敏测试。",
+      "verifies": [
+        "PAT-11-01"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-12-01",
+      "pillar": "12",
+      "text": "Fixed trajectory replay suite runs before every model, prompt, or harness upgrade.",
+      "text_zh": "每次模型、Prompt 或 Harness 升级之前，都跑固定的轨迹回放套件。",
+      "verifies": [
+        "PAT-12-01",
+        "PAT-12-04"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-12-02",
+      "pillar": "12",
+      "text": "Quality dashboard tracks triangular metrics (efficiency + reopen/override + canary probes) with explicit sample-size floors.",
+      "text_zh": "质量仪表盘跟踪三角指标（效率 + 重开 / 改判 + Canary 探针），并带显式的样本量下限。",
+      "verifies": [
+        "PAT-12-02"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-12-03",
+      "pillar": "12",
+      "text": "Self-learning pipeline enforces asymmetric privilege rules, shadow testing, TTL decay, and rollback.",
+      "text_zh": "自学习流水线执行不对称权限规则、影子测试、TTL 衰减和回滚。",
+      "verifies": [
+        "PAT-12-05"
+      ],
+      "probe": null
+    },
+    {
+      "id": "CHK-12-04",
+      "pillar": "12",
+      "text": "Evaluation rubrics grade against verifiable tool/state outcomes rather than LLM self-praise alone.",
+      "text_zh": "评测量规对照可核验的工具 / 状态结果打分，而不是只看 LLM 的自我表扬。",
+      "verifies": [
+        "PAT-12-03"
+      ],
+      "probe": null
+    }
+  ],
+  "bindings": [
+    {
+      "stack": "celery",
+      "name": "Celery",
+      "path": "bindings/celery.md",
+      "slot": "queue and worker runtime",
+      "evidence": "single-system",
+      "identifiers": [
+        "Celery",
+        "SoftTimeLimitExceeded",
+        "ignore_result",
+        "task_ignore_result",
+        "task_time_limit",
+        "task_soft_time_limit",
+        "visibility_timeout",
+        "broker_transport_options",
+        "acks_late",
+        "task_acks_late",
+        "max_tasks_per_child",
+        "max_memory_per_child",
+        "worker_max_tasks_per_child",
+        "worker_max_memory_per_child",
+        "task_routes"
+      ],
+      "entries": [
+        "PAT-06-01",
+        "PAT-06-07",
+        "PAT-03-04",
+        "PAT-03-05",
+        "PAT-03-01"
+      ]
+    },
+    {
+      "stack": "docker",
+      "name": "Docker",
+      "path": "bindings/docker.md",
+      "slot": "sandbox runtime",
+      "evidence": "single-system",
+      "identifiers": [
+        "Docker",
+        "--read-only",
+        "--cap-drop",
+        "--security-opt",
+        "--memory",
+        "--cpus",
+        "--pids-limit",
+        "--tmpfs",
+        "--network=none"
+      ],
+      "entries": [
+        "PAT-08-02"
+      ]
+    },
+    {
+      "stack": "kubernetes",
+      "name": "Kubernetes",
+      "path": "bindings/kubernetes.md",
+      "slot": "deployment platform",
+      "evidence": "single-system",
+      "identifiers": [
+        "Kubernetes",
+        "startupProbe",
+        "livenessProbe",
+        "readinessProbe",
+        "terminationGracePeriodSeconds",
+        "preStop",
+        "tini",
+        "automountServiceAccountToken"
+      ],
+      "entries": [
+        "PAT-03-03",
+        "PAT-08-02"
+      ]
+    },
+    {
+      "stack": "openssh",
+      "name": "OpenSSH",
+      "path": "bindings/openssh.md",
+      "slot": "remote terminal transport",
+      "evidence": "single-system",
+      "identifiers": [
+        "OpenSSH",
+        "ControlMaster",
+        "ControlPersist"
+      ],
+      "entries": [
+        "PAT-08-04"
+      ]
+    },
+    {
+      "stack": "postgresql",
+      "name": "PostgreSQL",
+      "path": "bindings/postgresql.md",
+      "slot": "transactional database",
+      "evidence": "single-system",
+      "identifiers": [
+        "PostgreSQL",
+        "SQLite",
+        "max_connections",
+        "FOR UPDATE"
+      ],
+      "entries": [
+        "PAT-03-02",
+        "PAT-07-02",
+        "PAT-07-07",
+        "PAT-07-05"
+      ]
+    },
+    {
+      "stack": "python",
+      "name": "Python (asyncio and httpx)",
+      "path": "bindings/python.md",
+      "slot": "service runtime and HTTP client",
+      "evidence": "single-system",
+      "identifiers": [
+        "httpx",
+        "asyncio",
+        "ResourceWarning",
+        "async def",
+        "async with",
+        "errors=\"replace\"",
+        "ASYNC"
+      ],
+      "entries": [
+        "PAT-01-05",
+        "CHK-01-04",
+        "PAT-06-02",
+        "PAT-03-06",
+        "PAT-08-04"
+      ]
+    },
+    {
+      "stack": "sqlalchemy",
+      "name": "SQLAlchemy",
+      "path": "bindings/sqlalchemy.md",
+      "slot": "database access layer",
+      "evidence": "single-system",
+      "identifiers": [
+        "SQLAlchemy",
+        "pool_size",
+        "max_overflow",
+        "QueuePool",
+        "create_all"
+      ],
+      "entries": [
+        "PAT-03-02",
+        "PAT-07-05",
+        "PAT-05-09"
+      ]
+    }
+  ]
+}

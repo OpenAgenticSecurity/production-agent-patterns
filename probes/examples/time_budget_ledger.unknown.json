@@ -1,0 +1,23 @@
+{
+  "_about": "Lease values were not exported by the deployment. The probe reports UNKNOWN for that rule instead of passing.",
+  "redelivery_deadline_s": 7200,
+  "stale_cleanup_threshold_s": null,
+  "task_hard_limit_s": 3600,
+  "task_soft_limit_s": 3300,
+  "cleanup_reserve_s": 120,
+  "termination_grace_s": 120,
+  "pre_stop_s": 10,
+  "uninterruptible_step_s": 90,
+  "shutdown_margin_s": 10,
+  "scopes": [
+    {
+      "name": "sub_agent",
+      "budget_s": 1800,
+      "nested_in_attempt": true,
+      "enforced_as_deadline": true,
+      "calls": [
+        {"name": "llm", "timeout_s": 300, "max_retries": 2, "total_backoff_s": 30, "count": 8}
+      ]
+    }
+  ]
+}

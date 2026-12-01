@@ -1,0 +1,11 @@
+{
+  "_about": "Three window sizes. The small model is clamped to its ceiling instead of using the 32000-token floor.",
+  "compaction_fraction": 0.25,
+  "compaction_floor": 32000,
+  "protected_recent_output_budget": 12000,
+  "models": [
+    {"name": "large", "window": 1000000, "output_reserve": 32000, "pinned_lane_tokens": 8000},
+    {"name": "medium", "window": 200000, "output_reserve": 16000, "pinned_lane_tokens": 6000},
+    {"name": "small", "window": 32000, "output_reserve": 4000, "pinned_lane_tokens": 2000}
+  ]
+}

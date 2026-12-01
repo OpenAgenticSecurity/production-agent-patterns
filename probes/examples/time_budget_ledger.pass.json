@@ -1,0 +1,27 @@
+{
+  "_about": "A consistent configuration. Every value is in seconds.",
+  "redelivery_deadline_s": 7200,
+  "stale_cleanup_threshold_s": 5400,
+  "task_hard_limit_s": 3600,
+  "task_soft_limit_s": 3300,
+  "cleanup_reserve_s": 120,
+  "lease_ttl_s": 30,
+  "heartbeat_interval_s": 10,
+  "termination_grace_s": 120,
+  "pre_stop_s": 10,
+  "uninterruptible_step_s": 90,
+  "shutdown_margin_s": 10,
+  "scopes": [
+    {
+      "name": "sub_agent",
+      "budget_s": 1800,
+      "nested_in_attempt": true,
+      "enforced_as_deadline": false,
+      "overhead_s": 30,
+      "calls": [
+        {"name": "llm", "timeout_s": 120, "max_retries": 1, "total_backoff_s": 10, "count": 4},
+        {"name": "tool", "timeout_s": 60, "max_retries": 0, "total_backoff_s": 0, "count": 4}
+      ]
+    }
+  ]
+}

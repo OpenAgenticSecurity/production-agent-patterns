@@ -1,0 +1,27 @@
+# OS & editors
+.DS_Store
+*.swp
+*.swo
+
+# Python / build caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+dist/
+build/
+
+# Multi-agent worktree namespaces
+.worktrees/
+worktrees/
+.claude/worktrees/
+.cursor/worktrees/
+.codex/worktrees/
+
+# Local secrets & scratch
+.env
+.env.*
+!.env.example
+
+/dist/

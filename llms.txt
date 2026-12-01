@@ -1,0 +1,61 @@
+# OpenAgenticSecurity / production-agent-patterns
+
+> Productionizing self-hosted AI agent runtimes: the defects that break them in production (`DEF`), the hardening that addresses each one (`PAT`), and the checks that show the hardening holds (`CHK`). Vendor-neutral kernel, stack bindings, executable probes.
+> Core thesis: the model proposes; deterministic code decides and executes. An unknown result is never treated as success.
+
+## Fast Routing Map for Coding Agents
+
+Read ONLY the file(s) matching your current task:
+
+- **Choose between this repository and agentic-sdlc**:
+  - `docs/companions.md`
+  - Coding-agent repository guardrails are the other repository. Runtime defects, hardening, and checks are this one
+
+- **Find the hardening for a symptom or a defect**:
+  - Index: `docs/catalog.md` section 1 (defect, fixed by, verified by)
+  - Machine-readable: `catalog.json` (`defects[].fixed_by`, `patterns[].checks`)
+
+- **Audit a system at a given level**:
+  - Levels `L1` / `L2` / `L3`: `docs/format.md` section 4
+  - Patterns per level: `docs/catalog.md` section 2, or `catalog.json` (`patterns[].level`)
+  - Read each pattern in its pillar: `pillars/NN-*.md` section 3; verify with section 4
+
+- **Map a pattern to a concrete stack**:
+  - `bindings/<stack>.md` (Celery, SQLAlchemy, PostgreSQL, Kubernetes, Docker, OpenSSH, Python)
+  - Each row: catalog entry, role, setting or API, default trap, how to check
+
+- **Run an executable check on a configuration**:
+  - `probes/time_budget_ledger.py` (`CHK-06-01`), `probes/capacity_ledger.py` (`CHK-03-01`), `probes/compaction_threshold.py` (`CHK-02-01`)
+  - Input format: `probes/examples/*.json`. Exit status 0 pass, 1 fail, 2 unknown
+  - Never report `UNKNOWN` as `PASS`
+  - Every other `CHK` is a procedure in its pillar. Adding a probe: `probes/README.md`
+
+- **See one local path, not a check**:
+  - `examples/ticket_workflow.py` illustrates `PAT-10-01` and `PAT-06-04`
+  - `tests/test_ticket_workflow.py` locks that path. It is not a probe
+  - What the path does not do: `docs/quickstart.md`
+
+- **Patterns with no observed defect**:
+  - `docs/catalog.md` section 4
+  - Do not fill that list from literature. A new entry needs an observed defect, or an explicit `derived` or `evidence: public` write-up. See `docs/format.md` sections 4 and 5
+
+- **Set a timeout, retry count, lease, or shutdown grace period**:
+  - `docs/time-and-budget-ledger.md` (classify every value first; rules R1–R5)
+
+- **Look up a term**:
+  - `docs/glossary.md`
+
+- **Edit this repository**:
+  - Rules: `AGENTS.md`, `CONTRIBUTING.md`, `docs/format.md`
+  - Verify: `make catalog && make check && make test`
+
+## What This Repository Does Not Claim
+
+- Every entry is a candidate observed on one platform or derived in review; none is `replicated` yet. See `docs/format.md` section 5 and `docs/architecture/STATUS.md`.
+- A passing probe shows that declared values are consistent, not that the running system uses them.
+- A level's count in the catalog is the number of patterns assigned, not a complete list of what that level requires.
+- The project site renders these files to HTML. Rendering does not review an entry or raise its evidence.
+
+## Chinese
+
+Every pillar and every file under `docs/` has a `.zh.md` mirror with the same IDs, tables, code fences and numbers.

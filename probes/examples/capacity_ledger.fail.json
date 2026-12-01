@@ -1,0 +1,10 @@
+{
+  "_about": "One more API process: 80 connections at steady state looks safe, but a rollout needs 160 against an allowance of 140.",
+  "db_max_connections": 200,
+  "headroom": 0.7,
+  "rollout_factor": 2,
+  "services": [
+    {"name": "api", "processes": 5, "max_connections_per_process": 10},
+    {"name": "worker", "processes": 6, "max_connections_per_process": 5}
+  ]
+}

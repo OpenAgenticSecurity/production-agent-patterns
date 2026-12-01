@@ -1,0 +1,9 @@
+{
+  "_about": "The rollout factor was never written down, so the ledger cannot be evaluated.",
+  "db_max_connections": 200,
+  "headroom": 0.7,
+  "services": [
+    {"name": "api", "processes": 4, "max_connections_per_process": 10},
+    {"name": "worker", "processes": 6, "max_connections_per_process": 5}
+  ]
+}

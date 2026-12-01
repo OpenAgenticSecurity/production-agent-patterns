@@ -1,0 +1,10 @@
+{
+  "_about": "70 connections at steady state, 140 during a rollout that keeps old and new replicas alive, against 70% of 200.",
+  "db_max_connections": 200,
+  "headroom": 0.7,
+  "rollout_factor": 2,
+  "services": [
+    {"name": "api", "processes": 4, "max_connections_per_process": 10},
+    {"name": "worker", "processes": 6, "max_connections_per_process": 5}
+  ]
+}
