@@ -1,7 +1,7 @@
 """Local SQLite fault-injection illustration, NOT an external-runtime conformance probe.
 
 Run: python3 -m examples.assurance_claim_demo
-The claim follows the candidate OAS assurance-claim.v0 envelope as an optional
+The claim follows the candidate OAS assurance-claim.v1 envelope as an optional
 example. It neither installs an authoritative verifier nor verifies deployment.
 """
 import json
@@ -38,7 +38,7 @@ def run_probe(submit=submit_ticket):
         )
     passed = all(checks.values())
     claim = {
-        "schema_version": "oas.assurance.claim.v0",
+        "schema_version": "openagenticsecurity.assurance.claim.v1",
         "subject": {
             "id": "ticket-workflow-sqlite-fixture",
             "revision": "unbound-local-fixture",
