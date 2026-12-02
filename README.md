@@ -4,7 +4,7 @@
 
 **English** | [中文](README.zh.md)
 
-**[Start with a failed write and apply the pattern to your project](docs/quickstart.md)**
+**[Start with a failed write and apply the pattern to your project](docs/quickstart.md)** · [Runnable candidate Assurance demo](https://github.com/OpenAgenticSecurity/production-agent-patterns/blob/main/examples/ASSURANCE_DEMO.md) · [Adoption & Assurance Boundaries](docs/adoption-and-assurance.md)
 
 A field guide for teams building and operating self-hosted agent runtimes. Start with a failure, find the corresponding hardening, and take the verification procedure back to your service. Use it when an agent starts writing to external systems, needs to recover across processes, or serves real tenants.
 
