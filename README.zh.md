@@ -4,7 +4,7 @@
 
 [English](README.md) | **中文**
 
-**[从一次写入故障开始，将模式应用到你的项目](docs/quickstart.zh.md)**
+**[从一次写入故障开始，将模式应用到你的项目](docs/quickstart.zh.md)** · [采用与 Assurance 边界](docs/adoption-and-assurance.zh.md)
 
 这是一份面向自托管 Agent 运行时的工程手册。用它从一个故障找到对应的加固做法，再把核验带回自己的服务。它适用于开始写外部系统、需要跨进程恢复或对真实租户提供服务的团队。
 
